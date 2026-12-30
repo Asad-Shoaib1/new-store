@@ -1,0 +1,498 @@
+/* Full-bleed wardrobe — ladies bags hanging inside */
+
+.wardrobe {
+    position: relative;
+    width: 100vw;
+    max-width: 100%;
+    height: 100svh;
+    min-height: 640px;
+    margin: 0;
+    overflow: hidden;
+    color: #fffdf9;
+    background: #120e0c;
+}
+
+.wardrobe-shell {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    perspective: 1800px;
+    perspective-origin: 50% 40%;
+    transform-style: preserve-3d;
+}
+
+.wardrobe-top {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 9%;
+    z-index: 5;
+    background:
+        linear-gradient(180deg, #3a2c22, #241910);
+    box-shadow: inset 0 -2px 0 #0006, 0 10px 30px #0008;
+}
+
+.wardrobe-door {
+    position: absolute;
+    top: 9%;
+    bottom: 0;
+    width: 18%;
+    z-index: 8;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    transform-origin: center;
+    transition: transform 0.7s cubic-bezier(0.2, 0.75, 0.2, 1), filter 0.5s;
+    background:
+        linear-gradient(90deg, #2a1e16, #4a3729 18%, #3a2a1f 50%, #4a3729 82%, #2a1e16),
+        repeating-linear-gradient(90deg, transparent 0 18px, #ffffff06 18px 19px);
+    box-shadow: inset 0 0 40px #0008;
+}
+
+.wardrobe-door::before {
+    content: '';
+    position: absolute;
+    inset: 8% 18%;
+    border: 1px solid #c4a88233;
+    box-shadow: inset 0 0 0 1px #0004;
+}
+
+.wardrobe-door::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 10px;
+    height: 54px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #d8c4a8, #8a7052);
+    box-shadow: 0 2px 6px #0008;
+    translate: 0 -50%;
+}
+
+.wardrobe-door-left {
+    left: 0;
+    transform-origin: left center;
+    transform: rotateY(var(--door-left, -18deg));
+}
+
+.wardrobe-door-left::after {
+    right: 14%;
+}
+
+.wardrobe-door-right {
+    right: 0;
+    transform-origin: right center;
+    transform: rotateY(var(--door-right, 18deg));
+}
+
+.wardrobe-door-right::after {
+    left: 14%;
+}
+
+.wardrobe.is-open .wardrobe-door-left {
+    --door-left: -52deg;
+}
+
+.wardrobe.is-open .wardrobe-door-right {
+    --door-right: 52deg;
+}
+
+.wardrobe-interior {
+    position: absolute;
+    inset: 9% 14% 0;
+    z-index: 3;
+    overflow: hidden;
+    transform-style: preserve-3d;
+    transform:
+        rotateX(var(--scene-rx, 6deg))
+        rotateY(var(--scene-ry, 0deg))
+        translateZ(var(--scene-z, 0px));
+    transition: transform 0.14s ease-out;
+    background:
+        linear-gradient(180deg, #1d1510 0%, #2b2018 45%, #1a130f 100%);
+    box-shadow: inset 0 0 80px #000a;
+}
+
+.wardrobe-back {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 80% 50% at 50% 20%, #bf9a7025, transparent 65%),
+        repeating-linear-gradient(90deg, #ffffff05 0 1px, transparent 1px 42px),
+        linear-gradient(180deg, #261c15, #1a130f);
+    transform: translateZ(-80px) scale(1.08);
+}
+
+.wardrobe-rail {
+    position: absolute;
+    left: 6%;
+    right: 6%;
+    top: 16%;
+    height: 16px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #e2d0b4, #9a7d5a 40%, #6a5138 75%, #c4a882);
+    box-shadow: 0 10px 24px #0009, inset 0 2px 0 #fff7;
+    transform: translateZ(30px);
+    z-index: 2;
+}
+
+.wardrobe-rail span {
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    top: 3px;
+    height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, #fff8, transparent);
+}
+
+.wardrobe-rack {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    z-index: 4;
+}
+
+.wardrobe-bag {
+    --spread: calc(var(--offset) * 14deg);
+    position: absolute;
+    top: 16%;
+    left: 50%;
+    width: clamp(130px, 13vw, 190px);
+    margin-left: calc(clamp(130px, 13vw, 190px) / -2);
+    text-decoration: none;
+    color: #fffdf9;
+    transform-style: preserve-3d;
+    transform:
+        translateX(calc(var(--offset) * clamp(90px, 12vw, 150px)))
+        translateY(calc(var(--offset) * var(--offset) * -3px))
+        translateZ(calc(var(--depth) * 40px))
+        rotateY(calc(var(--spread) + var(--bag-spin, 0deg)))
+        rotateX(3deg);
+    transition:
+        transform 0.55s cubic-bezier(0.2, 0.75, 0.2, 1),
+        filter 0.4s,
+        opacity 0.4s;
+    filter: drop-shadow(0 30px 24px #000a);
+    z-index: calc(20 + var(--depth) * 3);
+    opacity: 0.88;
+}
+
+.wardrobe-bag:hover,
+.wardrobe-bag:focus-visible,
+.wardrobe-bag.is-active {
+    opacity: 1;
+    z-index: 60;
+    transform:
+        translateX(calc(var(--offset) * clamp(90px, 12vw, 150px) * 0.35))
+        translateY(-28px)
+        translateZ(160px)
+        rotateY(0deg)
+        rotateX(0deg)
+        scale(1.18);
+    filter: drop-shadow(0 48px 36px #000c);
+}
+
+.wardrobe.has-active .wardrobe-bag:not(:hover):not(.is-active):not(:focus-visible) {
+    opacity: 0.35;
+    filter: blur(1px) drop-shadow(0 18px 16px #0008);
+    transform:
+        translateX(calc(var(--offset) * clamp(90px, 12vw, 150px) * 1.15))
+        translateY(10px)
+        translateZ(calc(var(--depth) * 10px - 40px))
+        rotateY(calc(var(--spread) * 1.35))
+        scale(0.92);
+}
+
+.wardrobe-bag:focus-visible {
+    outline: 2px solid #e6d8c7;
+    outline-offset: 12px;
+}
+
+.wardrobe-hook {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 12px;
+    height: 26px;
+    translate: -50% 0;
+    border-radius: 0 0 10px 10px;
+    background: linear-gradient(90deg, #d8c4a8, #8a7052);
+    box-shadow: 0 3px 6px #0007;
+    transform: translateZ(10px);
+}
+
+.wardrobe-hanger {
+    position: absolute;
+    left: 50%;
+    top: 20px;
+    width: 58%;
+    height: 20px;
+    translate: -50% 0;
+    border: 3px solid #cbb496;
+    border-bottom: 0;
+    border-radius: 40px 40px 0 0;
+    transform: translateZ(8px);
+}
+
+.wardrobe-bag-face {
+    position: relative;
+    display: block;
+    margin-top: 40px;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border-radius: 18px 18px 14px 14px;
+    background: #3a2d24;
+    border: 1px solid #ffffff24;
+    box-shadow:
+        inset 0 1px 0 #ffffff40,
+        14px 0 28px #0008,
+        -8px 0 20px #fff2;
+    transform: translateZ(16px);
+}
+
+.wardrobe-bag-face img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.wardrobe-bag:hover .wardrobe-bag-face img,
+.wardrobe-bag.is-active .wardrobe-bag-face img,
+.wardrobe-bag:focus-visible .wardrobe-bag-face img {
+    transform: scale(1.12);
+}
+
+.wardrobe-bag-shine {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(118deg, #ffffff66 0%, #ffffff10 22%, transparent 42%, transparent 70%, #00000044 100%);
+    mix-blend-mode: soft-light;
+    pointer-events: none;
+}
+
+.wardrobe-bag-card {
+    display: grid;
+    gap: 6px;
+    margin-top: 14px;
+    padding: 14px 14px 12px;
+    border-radius: 14px;
+    background: #120e0ce6;
+    border: 1px solid #ffffff22;
+    backdrop-filter: blur(10px);
+    transform: translateZ(28px) translateY(12px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s, transform 0.35s;
+}
+
+.wardrobe-bag:hover .wardrobe-bag-card,
+.wardrobe-bag.is-active .wardrobe-bag-card,
+.wardrobe-bag:focus-visible .wardrobe-bag-card {
+    opacity: 1;
+    transform: translateZ(28px) translateY(0);
+}
+
+.wardrobe-bag-tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #e6d8c7;
+}
+
+.wardrobe-bag-name {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.wardrobe-bag-price {
+    font-size: 13px;
+    color: #d4bb9d;
+}
+
+.wardrobe-bag-cta {
+    margin-top: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #fffdf9;
+}
+
+.wardrobe-floor {
+    position: absolute;
+    left: -5%;
+    right: -5%;
+    bottom: -5%;
+    height: 38%;
+    background:
+        linear-gradient(180deg, transparent, #0c0907 55%),
+        repeating-linear-gradient(90deg, #ffffff06 0 1px, transparent 1px 48px);
+    transform: rotateX(78deg) translateZ(-40px);
+    transform-origin: center top;
+    pointer-events: none;
+}
+
+.wardrobe-spotlight {
+    position: absolute;
+    top: 8%;
+    width: 220px;
+    height: 70%;
+    left: 50%;
+    translate: -50% 0;
+    border-radius: 40% 40% 50% 50%;
+    background: radial-gradient(ellipse at center top, #f5e6c866, #f5e6c810 45%, transparent 70%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s, left 0.35s ease-out;
+    z-index: 5;
+    mix-blend-mode: screen;
+}
+
+.wardrobe.has-active .wardrobe-spotlight {
+    opacity: 1;
+}
+
+.wardrobe-copy {
+    position: absolute;
+    left: 50%;
+    bottom: 4.5%;
+    z-index: 12;
+    translate: -50% 0;
+    text-align: center;
+    width: min(520px, calc(100% - 40px));
+    pointer-events: none;
+}
+
+.wardrobe-copy a {
+    pointer-events: auto;
+}
+
+.wardrobe-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #e6d8c7;
+}
+
+.wardrobe-copy h2 {
+    margin-top: 8px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(28px, 4vw, 44px);
+    line-height: 1.15;
+}
+
+.wardrobe-copy h2 em {
+    font-style: italic;
+    font-weight: 400;
+    color: #d4bb9d;
+}
+
+.wardrobe-hint {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #cbb496;
+}
+
+.wardrobe-shop {
+    display: inline-flex;
+    margin-top: 14px;
+    min-height: 42px;
+    align-items: center;
+    padding: 0 22px;
+    border-radius: 999px;
+    background: #fffdf9;
+    color: #2a1e16;
+    font-size: 13px;
+    font-weight: 700;
+    transition: transform 0.25s, background 0.25s;
+}
+
+.wardrobe-shop:hover,
+.wardrobe-shop:focus-visible {
+    transform: translateY(-2px);
+    background: #e6d8c7;
+}
+
+@media (max-width: 900px) {
+    .wardrobe {
+        min-height: 580px;
+    }
+
+    .wardrobe-door {
+        width: 12%;
+    }
+
+    .wardrobe-interior {
+        inset: 9% 10% 0;
+    }
+
+    .wardrobe-bag {
+        width: clamp(100px, 20vw, 140px);
+        margin-left: calc(clamp(100px, 20vw, 140px) / -2);
+    }
+}
+
+@media (max-width: 639px) {
+    .wardrobe-door {
+        display: none;
+    }
+
+    .wardrobe-interior {
+        inset: 9% 0 0;
+    }
+
+    .wardrobe-bag-card {
+        opacity: 1;
+        transform: translateZ(28px) translateY(0);
+        padding: 10px;
+    }
+
+    .wardrobe-copy {
+        bottom: 3%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wardrobe-door,
+    .wardrobe-interior,
+    .wardrobe-bag,
+    .wardrobe-bag-face img,
+    .wardrobe-bag-card,
+    .wardrobe-spotlight,
+    .wardrobe-shop {
+        transition: none !important;
+    }
+
+    .wardrobe-bag {
+        position: relative;
+        inset: auto;
+        left: auto;
+        top: auto;
+        margin: 0;
+        width: 140px;
+        transform: none !important;
+        opacity: 1;
+        filter: none;
+    }
+
+    .wardrobe-rack {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        align-items: flex-end;
+        padding: 90px 16px 120px;
+        overflow-x: auto;
+    }
+
+    .wardrobe-bag-card {
+        opacity: 1;
+        transform: none;
+    }
+}
